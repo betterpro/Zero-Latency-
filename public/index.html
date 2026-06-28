@@ -3,132 +3,363 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zero Latency VR — Richmond | Book Your Mission</title>
+  <title>Zero Latency VR Richmond | Free-Roam Virtual Reality</title>
+  <meta name="description" content="Zero Latency VR Richmond — the world's leading free-roam virtual reality. No wires, no walls. Team up for up to 8 players. Book your mission today." />
   <style>
     :root {
-      --bg: #0a0a14;
-      --panel: #14142a;
-      --accent: #00e5ff;
-      --accent-2: #ff2d75;
-      --text: #e9e9f5;
-      --muted: #9a9ab5;
+      --bg: #05060c;
+      --bg-2: #0b0d18;
+      --panel: #10131f;
+      --line: #20243a;
+      --accent: #00f0ff;
+      --accent-2: #ff1f5a;
+      --text: #f2f4ff;
+      --muted: #8a90ad;
+      --max: 1200px;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: "Segoe UI", system-ui, sans-serif;
-      background: radial-gradient(circle at 20% 0%, #1a1a3a 0%, var(--bg) 60%);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
     }
+    h1, h2, h3 { font-weight: 800; letter-spacing: 0.5px; line-height: 1.1; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .accent { color: var(--accent); }
+    .eyebrow {
+      text-transform: uppercase; letter-spacing: 4px; font-size: 0.78rem;
+      color: var(--accent); font-weight: 700; margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-block; padding: 14px 30px; border-radius: 4px;
+      font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+      font-size: 0.85rem; cursor: pointer; border: none; transition: transform .15s, box-shadow .15s;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #2b7bff);
+      color: #04121a; box-shadow: 0 0 24px rgba(0,240,255,.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(0,240,255,.6); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* NAV */
     header {
-      padding: 48px 24px 24px;
-      text-align: center;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(5,6,12,.65);
+      border-bottom: 1px solid transparent;
+      transition: background .25s, border-color .25s;
     }
-    header h1 {
-      margin: 0;
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      letter-spacing: 2px;
+    header.scrolled { background: rgba(5,6,12,.92); border-bottom-color: var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    /* Logo: original SVG wordmark. Replace with licensed brand logo if available. */
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo svg { display: block; }
+    .logo .loc {
+      font-size: 0.62rem; letter-spacing: 3px; color: var(--muted);
+      text-transform: uppercase; border-left: 1px solid var(--line); padding-left: 12px;
+    }
+    .nav-links { display: flex; gap: 30px; align-items: center; }
+    .nav-links a { font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--text); }
+    .menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+    /* HERO */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: center;
+      background:
+        radial-gradient(circle at 75% 20%, rgba(255,31,90,.18), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(0,240,255,.16), transparent 45%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,240,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,240,255,.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 760px; padding-top: 80px; }
+    .hero h1 { font-size: clamp(2.4rem, 7vw, 5rem); text-transform: uppercase; }
+    .hero h1 span {
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    header p { color: var(--muted); margin-top: 8px; font-size: 1.1rem; }
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 24px 64px;
+    .hero p { color: var(--muted); font-size: 1.15rem; margin: 22px 0 34px; max-width: 560px; }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .scroll-hint {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      color: var(--muted); font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; z-index: 2;
     }
-    .card {
-      background: var(--panel);
-      border: 1px solid #2a2a4a;
-      border-radius: 16px;
-      padding: 28px;
-      margin-top: 24px;
+
+    /* STATS */
+    .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); }
+    .stats .grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { text-align: center; padding: 40px 16px; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: none; }
+    .stat .num { font-size: 2.4rem; font-weight: 800; color: var(--accent); }
+    .stat .lbl { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+    /* SECTION */
+    section.block { padding: 100px 0; }
+    .section-head { max-width: 640px; margin-bottom: 56px; }
+    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); text-transform: uppercase; }
+    .section-head p { color: var(--muted); margin-top: 14px; }
+
+    /* EXPERIENCES */
+    .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .exp-card {
+      position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+      background: var(--panel); min-height: 320px; display: flex; flex-direction: column;
+      transition: transform .2s, border-color .2s;
     }
-    label { display: block; margin: 14px 0 6px; color: var(--muted); font-size: .9rem; }
+    .exp-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+    /* Visual: CSS gradient placeholder. Drop a licensed key-art image into .exp-art (background-image). */
+    .exp-art { height: 170px; position: relative; }
+    .exp-card:nth-child(1) .exp-art { background: linear-gradient(135deg, #2a0a14, #ff1f5a 160%); }
+    .exp-card:nth-child(2) .exp-art { background: linear-gradient(135deg, #0a1a2a, #00f0ff 180%); }
+    .exp-card:nth-child(3) .exp-art { background: linear-gradient(135deg, #1a0a2a, #8a2be2 180%); }
+    .exp-card:nth-child(4) .exp-art { background: linear-gradient(135deg, #2a1a0a, #ff8c00 180%); }
+    .exp-card:nth-child(5) .exp-art { background: linear-gradient(135deg, #0a2a18, #00ff95 200%); }
+    .exp-card:nth-child(6) .exp-art { background: linear-gradient(135deg, #14122a, #4b6bff 200%); }
+    .exp-art .tag {
+      position: absolute; top: 14px; left: 14px; font-size: 0.66rem; letter-spacing: 2px;
+      text-transform: uppercase; background: rgba(0,0,0,.55); padding: 5px 10px; border-radius: 3px; font-weight: 700;
+    }
+    .exp-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .exp-body h3 { font-size: 1.2rem; }
+    .exp-body p { color: var(--muted); font-size: 0.92rem; margin: 8px 0 16px; flex: 1; }
+    .exp-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--muted); }
+    .exp-meta .price { color: var(--accent); font-weight: 800; font-size: 1.05rem; }
+
+    /* HOW */
+    .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .step { padding: 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+    .step .n {
+      font-size: 2.4rem; font-weight: 800; color: transparent;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; line-height: 1;
+    }
+    .step h3 { margin: 14px 0 8px; font-size: 1.15rem; }
+    .step p { color: var(--muted); font-size: 0.92rem; }
+
+    /* BOOK */
+    .book { background:
+      radial-gradient(circle at 80% 20%, rgba(255,31,90,.12), transparent 50%),
+      var(--bg-2); border-top: 1px solid var(--line); }
+    .book-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .book-info h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); text-transform: uppercase; }
+    .book-info p { color: var(--muted); margin: 16px 0; }
+    .book-info ul { list-style: none; margin-top: 20px; }
+    .book-info li { padding: 8px 0; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+    .book-info li::before { content: "▸"; color: var(--accent); font-weight: 800; }
+    .form-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 30px; }
+    label { display: block; margin: 14px 0 6px; color: var(--muted); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; }
     input, select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid #33335a;
-      background: #0e0e1e;
-      color: var(--text);
-      font-size: 1rem;
+      width: 100%; padding: 13px 14px; border-radius: 6px; border: 1px solid var(--line);
+      background: #0a0c16; color: var(--text); font-size: 1rem;
     }
-    button {
-      margin-top: 22px;
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #07071a;
-      font-weight: 700;
-      font-size: 1.05rem;
-      cursor: pointer;
-      letter-spacing: 1px;
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .form-card button { margin-top: 24px; width: 100%; }
+    .result { margin-top: 18px; padding: 16px; border-radius: 8px; display: none; white-space: pre-wrap; font-size: 0.92rem; }
+    .result.ok { display: block; background: #08231a; border: 1px solid #1f7a4d; }
+    .result.err { display: block; background: #2a0b14; border: 1px solid #7a1f35; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--line); padding: 50px 0 30px; background: var(--bg); }
+    .foot-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; margin-bottom: 30px; }
+    .foot-grid p { color: var(--muted); font-size: 0.9rem; max-width: 320px; margin-top: 12px; }
+    .foot-grid h4 { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; color: var(--muted); }
+    .foot-grid a { display: block; color: var(--muted); font-size: 0.9rem; padding: 4px 0; }
+    .foot-grid a:hover { color: var(--accent); }
+    .copyright { border-top: 1px solid var(--line); padding-top: 22px; color: var(--muted); font-size: 0.82rem; text-align: center; }
+
+    @media (max-width: 880px) {
+      .nav-links { display: none; }
+      .menu-btn { display: block; }
+      .stats .grid { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: none; }
+      .exp-grid, .how-grid { grid-template-columns: 1fr; }
+      .book-wrap { grid-template-columns: 1fr; gap: 36px; }
     }
-    button:disabled { opacity: .6; cursor: not-allowed; }
-    .result {
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 10px;
-      display: none;
-      white-space: pre-wrap;
-    }
-    .result.ok { display: block; background: #0e2a1e; border: 1px solid #1f7a4d; }
-    .result.err { display: block; background: #2a0e16; border: 1px solid #7a1f35; }
-    footer { text-align: center; color: var(--muted); padding: 24px; font-size: .85rem; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>ZERO LATENCY VR</h1>
-    <p>Richmond &middot; Free-roam virtual reality &middot; Up to 8 players</p>
-  </header>
-  <main>
-    <div class="card">
-      <h2 style="margin-top:0">Book your mission</h2>
-      <form id="booking-form">
-        <label for="name">Name</label>
-        <input id="name" name="name" required placeholder="Jane Doe" />
-
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" required placeholder="jane@example.com" />
-
-        <label for="sessionId">Experience</label>
-        <select id="sessionId" name="sessionId" required></select>
-
-        <label for="players">Players (1–8)</label>
-        <input id="players" name="players" type="number" min="1" max="8" value="2" required />
-
-        <label for="date">Date &amp; time</label>
-        <input id="date" name="date" type="datetime-local" required />
-
-        <button id="submit" type="submit">Reserve now</button>
-      </form>
-      <div id="result" class="result"></div>
+  <!-- ===== NAV ===== -->
+  <header id="header">
+    <div class="wrap nav">
+      <a href="#top" class="logo" aria-label="Zero Latency Richmond home">
+        <svg width="150" height="22" viewBox="0 0 150 22" role="img" aria-label="Zero Latency">
+          <text x="0" y="17" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800" letter-spacing="1" fill="#f2f4ff">ZERO</text>
+          <text x="52" y="17" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800" letter-spacing="1" fill="#00f0ff">LATENCY</text>
+        </svg>
+        <span class="loc">Richmond</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#experiences">Experiences</a>
+        <a href="#how">How it works</a>
+        <a href="#book">Pricing</a>
+        <a href="#book" class="btn btn-primary" style="padding:10px 22px;">Book now</a>
+      </nav>
+      <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display='flex'">☰</button>
     </div>
-  </main>
-  <footer>Zero Latency VR Richmond &mdash; demo booking app</footer>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="eyebrow">World-leading free-roam VR · Richmond</div>
+      <h1>No wires.<br>No walls.<br><span>Pure adrenaline.</span></h1>
+      <p>Strap in, team up with up to 8 players, and step inside another world. Zero Latency Richmond brings the planet's most advanced warehouse-scale virtual reality to your city.</p>
+      <div class="hero-cta">
+        <a href="#book" class="btn btn-primary">Book your mission</a>
+        <a href="#experiences" class="btn btn-ghost">View experiences</a>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll to explore ↓</div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats">
+    <div class="wrap grid">
+      <div class="stat"><div class="num">8</div><div class="lbl">Players per squad</div></div>
+      <div class="stat"><div class="num">360°</div><div class="lbl">Free-roam movement</div></div>
+      <div class="stat"><div class="num">6+</div><div class="lbl">Epic experiences</div></div>
+      <div class="stat"><div class="num">13+</div><div class="lbl">Age to play</div></div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCES ===== -->
+  <section class="block wrap" id="experiences">
+    <div class="section-head">
+      <div class="eyebrow">Choose your reality</div>
+      <h2>The Experiences</h2>
+      <p>From zombie outbreaks to galactic arenas — pick your mission and bring your crew. Every experience is fully free-roam, multiplayer, and unforgettable.</p>
+    </div>
+    <div class="exp-grid" id="exp-grid"><!-- populated from /api/sessions --></div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="block book" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Simple as 1 · 2 · 3</div>
+        <h2>How it works</h2>
+      </div>
+      <div class="how-grid">
+        <div class="step"><div class="n">01</div><h3>Book your session</h3><p>Pick an experience, choose your squad size (1–8), and lock in a time that works for you.</p></div>
+        <div class="step"><div class="n">02</div><h3>Gear up</h3><p>Arrive 15 minutes early. We fit you with a wireless headset, backpack PC, and haptic gear — then brief your mission.</p></div>
+        <div class="step"><div class="n">03</div><h3>Step inside</h3><p>Walk freely through a vast virtual world with your team. No wires, no controllers on rails — just pure presence.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BOOK ===== -->
+  <section class="block wrap" id="book">
+    <div class="book-wrap">
+      <div class="book-info">
+        <div class="eyebrow">Reserve your spot</div>
+        <h2>Book your mission</h2>
+        <p>Squads of 1 to 8. Sessions run 30–45 minutes plus briefing. Perfect for birthdays, team events, or just an epic night out.</p>
+        <ul>
+          <li>Suitable for ages 13+</li>
+          <li>No VR experience needed</li>
+          <li>Group &amp; corporate packages available</li>
+          <li>Instant confirmation</li>
+        </ul>
+      </div>
+      <div class="form-card">
+        <form id="booking-form">
+          <label for="name">Full name</label>
+          <input id="name" name="name" required placeholder="Jane Doe" />
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="jane@example.com" />
+          <label for="sessionId">Experience</label>
+          <select id="sessionId" name="sessionId" required></select>
+          <label for="players">Players (1–8)</label>
+          <input id="players" name="players" type="number" min="1" max="8" value="2" required />
+          <label for="date">Date &amp; time</label>
+          <input id="date" name="date" type="datetime-local" required />
+          <button id="submit" type="submit" class="btn btn-primary">Reserve now</button>
+        </form>
+        <div id="result" class="result"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="logo">
+            <svg width="150" height="22" viewBox="0 0 150 22" role="img" aria-label="Zero Latency">
+              <text x="0" y="17" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#f2f4ff">ZERO</text>
+              <text x="52" y="17" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#00f0ff">LATENCY</text>
+            </svg>
+            <span class="loc">Richmond</span>
+          </div>
+          <p>The world's leading free-roam virtual reality, now in Richmond. An independently operated Zero Latency venue.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#experiences">Experiences</a>
+          <a href="#how">How it works</a>
+          <a href="#book">Book now</a>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <a href="#book">Richmond, BC</a>
+          <a href="mailto:hello@zerolatencyrichmond.example">hello@zerolatencyrichmond.example</a>
+          <a href="#top">Open 7 days</a>
+        </div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Zero Latency Richmond · Independently operated venue. "Zero Latency" and experience titles are trademarks of their respective owners.</div>
+    </div>
+  </footer>
 
   <script>
+    // sticky nav state
+    const header = document.getElementById("header");
+    addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 20));
+    document.getElementById("year").textContent = "2026";
+
+    const expGrid = document.getElementById("exp-grid");
     const sessionSelect = document.getElementById("sessionId");
     const form = document.getElementById("booking-form");
     const result = document.getElementById("result");
     const submit = document.getElementById("submit");
 
+    function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
     async function loadSessions() {
       try {
         const res = await fetch("/api/sessions");
         const { sessions } = await res.json();
-        sessionSelect.innerHTML = sessions
-          .map((s) => `<option value="${s.id}">${s.name} — $${s.price}/player (${s.durationMin} min)</option>`)
-          .join("");
+        expGrid.innerHTML = sessions.map((s) => `
+          <article class="exp-card">
+            <div class="exp-art"><span class="tag">${esc(s.tag || "Experience")}</span></div>
+            <div class="exp-body">
+              <h3>${esc(s.name)}</h3>
+              <p>${esc(s.blurb || "")}</p>
+              <div class="exp-meta">
+                <span>${s.durationMin} min · 1–8 players</span>
+                <span class="price">$${s.price}<small style="color:var(--muted);font-weight:400">/player</small></span>
+              </div>
+            </div>
+          </article>`).join("");
+        sessionSelect.innerHTML = sessions.map((s) =>
+          `<option value="${esc(s.id)}">${esc(s.name)} — $${s.price}/player</option>`).join("");
       } catch {
-        sessionSelect.innerHTML = `<option>Unable to load experiences</option>`;
+        expGrid.innerHTML = `<p style="color:var(--muted)">Unable to load experiences right now.</p>`;
       }
     }
 
@@ -148,9 +379,11 @@
         const b = data.booking;
         result.className = "result ok";
         result.textContent =
-          `Booked! ${b.session} for ${b.players} player(s)\n` +
-          `Date: ${new Date(b.date).toLocaleString()}\n` +
+          `Mission booked! ${b.session}\n` +
+          `Squad: ${b.players} player(s)\n` +
+          `When: ${new Date(b.date).toLocaleString()}\n` +
           `Total: $${b.total}\nStatus: ${b.paymentStatus}\nRef: ${b.id}`;
+        form.reset();
       } catch (err) {
         result.className = "result err";
         result.textContent = err.message;

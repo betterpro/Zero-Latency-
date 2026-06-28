@@ -15,10 +15,12 @@ app.use(express.static(join(__dirname, "public")));
 const bookings = [];
 
 const SESSIONS = [
-  { id: "outbreak", name: "Outbreak", durationMin: 30, price: 49 },
-  { id: "sol-raiders", name: "Sol Raiders", durationMin: 30, price: 49 },
-  { id: "engineerium", name: "Engineerium", durationMin: 30, price: 39 },
-  { id: "far-cry", name: "Far Cry VR: Dive Into Insanity", durationMin: 45, price: 59 },
+  { id: "outbreak", name: "Outbreak", tag: "Survival Horror", durationMin: 30, price: 49, blurb: "Fight through a zombie-infested facility and survive the outbreak as a team." },
+  { id: "sol-raiders", name: "Sol Raiders", tag: "Competitive", durationMin: 30, price: 49, blurb: "Two teams. Three arenas. The galaxy's ultimate competitive sport." },
+  { id: "engineerium", name: "Engineerium", tag: "Exploration", durationMin: 30, price: 39, blurb: "A mind-bending journey through a gravity-defying alien world." },
+  { id: "far-cry", name: "Far Cry VR: Dive Into Insanity", tag: "Action", durationMin: 45, price: 59, blurb: "Escape Hoyt's island prison in this explosive Far Cry adventure." },
+  { id: "undead-arena", name: "Undead Arena", tag: "Game Show", durationMin: 30, price: 49, blurb: "Blast zombies for fame and glory in a post-apocalyptic TV game show." },
+  { id: "space-marine", name: "Warhammer 40,000: Battle for Eternity", tag: "Co-op Shooter", durationMin: 30, price: 55, blurb: "Stand as a Space Marine against the relentless Tyranid swarm." },
 ];
 
 app.get("/healthz", (_req, res) => {
