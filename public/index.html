@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero Latency VR — Richmond | Book Your Mission</title>
+  <style>
+    :root {
+      --bg: #0a0a14;
+      --panel: #14142a;
+      --accent: #00e5ff;
+      --accent-2: #ff2d75;
+      --text: #e9e9f5;
+      --muted: #9a9ab5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1a1a3a 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 48px 24px 24px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    header p { color: var(--muted); margin-top: 8px; font-size: 1.1rem; }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid #2a2a4a;
+      border-radius: 16px;
+      padding: 28px;
+      margin-top: 24px;
+    }
+    label { display: block; margin: 14px 0 6px; color: var(--muted); font-size: .9rem; }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #33335a;
+      background: #0e0e1e;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    button {
+      margin-top: 22px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #07071a;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .result {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 10px;
+      display: none;
+      white-space: pre-wrap;
+    }
+    .result.ok { display: block; background: #0e2a1e; border: 1px solid #1f7a4d; }
+    .result.err { display: block; background: #2a0e16; border: 1px solid #7a1f35; }
+    footer { text-align: center; color: var(--muted); padding: 24px; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ZERO LATENCY VR</h1>
+    <p>Richmond &middot; Free-roam virtual reality &middot; Up to 8 players</p>
+  </header>
+  <main>
+    <div class="card">
+      <h2 style="margin-top:0">Book your mission</h2>
+      <form id="booking-form">
+        <label for="name">Name</label>
+        <input id="name" name="name" required placeholder="Jane Doe" />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="jane@example.com" />
+
+        <label for="sessionId">Experience</label>
+        <select id="sessionId" name="sessionId" required></select>
+
+        <label for="players">Players (1–8)</label>
+        <input id="players" name="players" type="number" min="1" max="8" value="2" required />
+
+        <label for="date">Date &amp; time</label>
+        <input id="date" name="date" type="datetime-local" required />
+
+        <button id="submit" type="submit">Reserve now</button>
+      </form>
+      <div id="result" class="result"></div>
+    </div>
+  </main>
+  <footer>Zero Latency VR Richmond &mdash; demo booking app</footer>
+
+  <script>
+    const sessionSelect = document.getElementById("sessionId");
+    const form = document.getElementById("booking-form");
+    const result = document.getElementById("result");
+    const submit = document.getElementById("submit");
+
+    async function loadSessions() {
+      try {
+        const res = await fetch("/api/sessions");
+        const { sessions } = await res.json();
+        sessionSelect.innerHTML = sessions
+          .map((s) => `<option value="${s.id}">${s.name} — $${s.price}/player (${s.durationMin} min)</option>`)
+          .join("");
+      } catch {
+        sessionSelect.innerHTML = `<option>Unable to load experiences</option>`;
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submit.disabled = true;
+      result.className = "result";
+      const payload = Object.fromEntries(new FormData(form).entries());
+      try {
+        const res = await fetch("/api/book", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Booking failed");
+        const b = data.booking;
+        result.className = "result ok";
+        result.textContent =
+          `Booked! ${b.session} for ${b.players} player(s)\n` +
+          `Date: ${new Date(b.date).toLocaleString()}\n` +
+          `Total: $${b.total}\nStatus: ${b.paymentStatus}\nRef: ${b.id}`;
+      } catch (err) {
+        result.className = "result err";
+        result.textContent = err.message;
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    loadSessions();
+  </script>
+</body>
+</html>
